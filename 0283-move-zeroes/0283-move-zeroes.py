@@ -3,12 +3,14 @@ class Solution:
         """
         Do not return anything, modify nums in-place instead.
         """
-        l = nums.count(0)
-        i = 0
-        while i < l:
-            nums.remove(0)
-            nums.append(0)
-            i+=1
+        l,r=0,len(nums)-1
+        while l < r:
+            if nums[l] == 0:
+                nums.pop(l)
+                nums.append(0)
+                r -= 1
+            else:
+                l += 1
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
